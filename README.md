@@ -1,3 +1,5 @@
+
+
 # Building a Strong Pre-Training Baseline for Universal 3D Large-Scale Perception
 
 This is official implementation of our CVPR 2024 paper "Building a Strong Pre-Training Baseline for Universal 3D
@@ -96,7 +98,7 @@ CUDA_VISIBLE_DEVICES=0,1 python pretrain_cluster_prototype.py --cfg  config/pret
 ```shell
 # 1. pre-train the 3d backbone Cylinder3D
 CUDA_VISIBLE_DEVICES=0,1 python  pretrain_cluster_prototype.py --cfg_file config/pretrain/csc_cylinder3d_dinov2_g2b16.yaml
-# the pre-training weights will be found in `{project_root}/output/pretrain/cp_V1_1/panoptic_polarnet_cylinder3d/dinov2_ade20k/{year}_{month}_{day}_{hour}_{minute}/model.pt`
+# the pre-training weights will be found in `{project_root}/output/pretrain/cp_V1_1/panoptic_polarnet_cylinder3d/dinov2_ade20k/{year}_{month}_{day}-{hour}_{minute}/model.pt`
 
 # 2. fine-tune the 3d backbone using our provided script
 sh downstream_panseg_finetune.sh 0,1 {pretrain_weights_path} csc_pan_seg
@@ -117,8 +119,3 @@ The codebase is adapted from [SLidR](https://github.com/valeoai/SLidR).
    year= {2024}
 }
 ```
-
-
-
-
-
